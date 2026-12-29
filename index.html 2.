@@ -1,0 +1,172 @@
+DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tomato Health | Check with AI</title>
+    <style>
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #FFFFCC;
+            color: #006600;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+        .container {
+            background-color: #99FFCC;
+            max-width: 650px;
+            width: 100%;
+            padding: 37px;
+            border-radius: 25px;
+            box-shadow: 0 6px 20px rgba(46, 125, 50, 0.12);
+            border-top: 10px solid #4caf50;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        h1 {
+            color: #006600;
+            margin: 10px 0 5px 0;
+            font-size: 2em;
+        }
+        .subtitle {
+            color: #006600;
+            font-size: 1.05em;
+            margin-top: 0;
+        }
+        
+        .info-section {
+            background-color: #99FFCC;
+            border: 3px solid #006600;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+        .info-section h2 {
+            color: #006600;
+            margin-top: 0;
+            font-size: 1.25em;
+        }
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        .info-card {
+            background: #99FFCC;
+            padding: 10px 12px;
+            border-radius: 8px;
+            border-left: 4px solid #006600;
+            font-size: 0.9em;
+        }
+        
+        .step {
+            padding: 20px;
+            background-color: #99FFCC;
+            border: 3px solid #006600;
+            border-radius: 12px;
+        }
+        h3 {
+            color: #006600;
+            margin-top: 0;
+        }
+        button {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            margin: 12px 0;
+            background-color: #99FFCC;
+            color: #006600;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            text-align: left;
+            transition: transform 0.1s, background-color 0.2s;
+        }
+        button:hover {
+            background-color: #CC3300;
+            transform: translateY(-2px);
+        }
+         Teachable Machine 
+        .tm-box {
+            margin-top: 15px;
+            padding: 25px;
+            background-color: #99FFCC;
+            border: 2px dashed #006600;
+            border-radius: 12px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    
+    
+    <div class="header">
+        <svg width="110" height="110" viewBox="0 0 120 120" xmlns="http://w3.org">
+            
+            <ellipse cx="60" cy="68" rx="48" ry="42" fill="#e53935" />
+            
+    
+        
+            <path d="M60 32 C50 15, 30 22, 25 32 C40 30, 50 35, 55 40 C45 45, 38 55, 42 58 C50 50, 58 43, 60 43 C62 43, 70 50, 78 58 C82 55, 75 45, 65 40 C70 35, 80 30, 95 32 C90 22, 70 15, 60 32 Z" fill="#009900"/>
+            <path d="M57 29 L62 13 L68 30 Z" fill="#009900" transform="translate(-2 0)" />
+            
+            
+            <circle cx="44" cy="68" r="6" fill="#2c3e50"/>
+            <circle cx="42" cy="66" r="2" fill="#ffffff"/>
+        
+            <path d="M70 68 Q76 62 82 68" stroke="#2c3e50" stroke-width="4" fill="none" stroke-linecap="round"/>
+            
+            <path d="M48 82 Q60 94 72 82" stroke="#2c3e50" stroke-width="4" fill="none" stroke-linecap="round"/>
+            
+            <ellipse cx="36" cy="76" rx="5" ry="3" fill="#ff8a80" opacity="0.8"/>
+            <ellipse cx="84" cy="76" rx="5" ry="3" fill="#ff8a80" opacity="0.8"/>
+        </svg>
+        <h1>Tomato-Doctor AI</h1>
+        <p class="subtitle">Your free advice for a healthy tomato!</p>
+    </div>
+
+    
+    <div id="main-info" class="info-section">
+        <h2>Welcome! </h2>
+        <p> With my AI you can check your tomato's health easily. Just take a picture and receive your advice. My AI recognizes four conditions:</p>
+        
+        <div class="info-grid">
+            <div class="info-card"><strong> Healthy:</strong> strong leaves & fruits</div>
+            <div class="info-card"><strong> Tobaco hornworm infestation:</strong> Eat traces & caterpillars</div> 
+            <div class="info-card"><strong> Mold:</strong> Fungal infestation & cabbage rot</div>
+            <div class="info-card"><strong> Sunburn:</strong> Light burn stains</div>
+        </div>
+    </div>
+
+    
+    <div id="step2-tm" class="step">
+        <h3>AI-Check</h3>
+        <p>Halte jetzt deine Tomate in die Kamera, um sie auf <strong>Gesundheit, Hornwurmbefall, Schimmel oder Sonnenbrand</strong> zu prüfen.</p>
+
+         TEACHABLE MACHINE
+        <div class="tm-box">
+            <p style="color: #2e7d32; font-weight: bold;"> Camera & Teachable Machine area</p>
+            <p style="font-size: 0.9em; color: #555;">Insert the canvas element and the script of Google Teachable Machine here in the source code.</p>
+            
+             Teachable Machine Container
+            <div id="webcam-container"></div>
+            <div id="label-container" style="margin-top: 15px; font-weight: bold; font-size: 1.1em;"></div>
+        </div>
+         ENDE TEACHABLE MACHINE
+
+    </div>
+
+</div>
+
+</body>
+</html>
+
